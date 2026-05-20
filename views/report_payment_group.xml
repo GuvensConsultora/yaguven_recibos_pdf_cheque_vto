@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!--
+            Agrega columna "Vencimiento" en la primera tabla del recibo /
+            orden de pago (la que lista o.payment_ids), entre "Fecha Cobro"
+            y "Estado". Por cada payment con cheques (p.check_ids) muestra
+            las fechas de pago del cheque separadas por coma. Cuando el
+            pago no tiene cheque queda en blanco.
+
+            Pedido por Anael (Lupatini) 2026-05-18 wsp: que el PDF de
+            recibo de proveedor muestre la fecha de vencimiento de los
+            cheques.
+
+            Identificación del primer table: el tbody trae class
+            "invoice_tbody" en el OCA l10n_ar_report_payment_group. El
+            segundo table del template no lo tiene, así que los xpath
+            no colisionan con el override del módulo arba que reemplaza
+            la segunda tabla.
+        -->
+        <template id="report_payment_group_cheque_vto"
+                  inherit_id="l10n_ar_report_payment_group.report_payment_group_document">
+
+            <!-- Encabezado: nueva columna "Vencimiento" después de "Fecha Cobro" -->
+            <xpath expr="//tbody[@class='invoice_tbody']/../thead/tr/th[text()='Fecha Cobro']"
+                   position="after">
+                <th>Vencimiento</th>
+            </xpath>
+
+            <!-- Cuerpo: nueva celda con check_ids.payment_date -->
+            <xpath expr="//tbody[@class='invoice_tbody']/tr/td[4]"
+                   position="after">
+                <td>
+                    <t t-foreach="p.check_ids" t-as="ch">
+                        <span t-field="ch.payment_date"/>
+                        <t t-if="not ch_last">, </t>
+                    </t>
+                </td>
+            </xpath>
+
+            <!-- Footer: corre el colspan del Total de 5 → 6 -->
+            <xpath expr="//tbody[@class='invoice_tbody']/../tfoot/tr/td[@colspan='5']"
+                   position="attributes">
+                <attribute name="colspan">6</attribute>
+            </xpath>
+        </template>
+    </data>
+</odoo>
