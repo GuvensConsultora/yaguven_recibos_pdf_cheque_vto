@@ -1,6 +1,6 @@
 {
     'name': 'Lupatini — Vencimiento de cheques en PDF recibos',
-    'version': '17.0.1.0.0',
+    'version': '17.0.1.0.1',
     'category': 'Accounting/Localizations/Argentina',
     'summary': 'Agrega columna "Vencimiento" en la tabla de pagos del PDF de recibo (orden de pago) con la fecha de pago del cheque (account.check.payment_date).',
     'author': 'Yagüven C.G.',

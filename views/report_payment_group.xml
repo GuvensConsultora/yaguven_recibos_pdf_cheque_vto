@@ -27,14 +27,22 @@
                 <th>Vencimiento</th>
             </xpath>
 
-            <!-- Cuerpo: nueva celda con check_ids.payment_date -->
+            <!-- Cuerpo: nueva celda con la fecha de vencimiento del cheque.
+                 Se usa p.l10n_latam_check_payment_date (campo Date en
+                 account.payment cargado por el operador al hacer el pago)
+                 en vez de saltar al modelo account.check, porque:
+                 (a) el campo m2m account.payment.check_ids NO existe en
+                     este odoo-argentina; el campo real es check_id
+                     (many2one) y solo se puebla post-action_post para
+                     ciertos payment_method_codes;
+                 (b) el campo l10n_latam_check_payment_date está
+                     disponible siempre que el método de pago sea un
+                     cheque, antes y después de post. -->
             <xpath expr="//tbody[@class='invoice_tbody']/tr/td[4]"
                    position="after">
                 <td>
-                    <t t-foreach="p.check_ids" t-as="ch">
-                        <span t-field="ch.payment_date"/>
-                        <t t-if="not ch_last">, </t>
-                    </t>
+                    <span t-if="p.l10n_latam_check_payment_date"
+                          t-field="p.l10n_latam_check_payment_date"/>
                 </td>
             </xpath>
 
